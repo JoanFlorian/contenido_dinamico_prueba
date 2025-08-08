@@ -1,0 +1,11 @@
+body{
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    height:100vh;
+}
+.table_header{
+    background-color: rgb(22, 22, 116);
+    color:white;
+    text-align: center;
+}
