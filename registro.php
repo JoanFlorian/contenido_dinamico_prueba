@@ -10,6 +10,7 @@ if (isset($_POST["registro"])){
     $nombre = $_POST['nombre'];
     $user = $_POST['usuario-r'];
     $pass = $_POST['password-r'];
+    $email= $_POST['email'];
     $rol = $_POST['tipo_usuario'];
     
     $validacion = $con -> prepare("SELECT * FROM user WHERE '$doc' = doc OR user = '$user'");
@@ -23,7 +24,7 @@ if (isset($_POST["registro"])){
         }
         else{
             $password_cifrado= password_hash($pass,PASSWORD_DEFAULT,ARRAY("pass"=>12));
-            $insert = $con->prepare("INSERT INTO user(doc,nombre,user,password,id_tip_user) VALUES('$doc','$nombre','$user','$password_cifrado','$rol')");
+            $insert = $con->prepare("INSERT INTO user(doc,nombre,user,password,id_tip_user,email) VALUES('$doc','$nombre','$user','$password_cifrado','$rol','$email')");
             $insert->execute();
             echo '<script> alert("Usuario registrado exitosamente.")</script>';
         }
@@ -65,11 +66,13 @@ if (isset($_POST["registro"])){
             <!-- Caja de texto donde el usuario digite texto -->
             <label for="password">Password</label>
             <input type="password" name="password-r" id="password-r" placeholder="Ingrese Contraseña" >
+            <label for="password">Email</label>
+            <input type="email" name="email" id="email" placeholder="Ingrese Email" >
             <!-- caja de texto donde el usuario coloca la contraseña -->
             <select class="input-registro" id="tipo_usuario" name="tipo_usuario" value="tipo_usuario" >
                 <option class="input-registro" value="">Seleccione Tipo Usuario</option>
                 <?php
-                $control= $con -> prepare(query: "SELECT * FROM tip_user WHERE id_tip_user > 1");
+                $control= $con -> prepare(query: "SELECT * FROM tip_user");
                 $control-> execute();
                 while ($tp = $control->fetch(mode: PDO ::FETCH_ASSOC))
                 {

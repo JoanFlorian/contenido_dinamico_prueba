@@ -18,6 +18,7 @@
         if(password_verify($contra, $fila['password'])){
             $_SESSION['doc_user']= $fila['doc'];
             $_SESSION['tipo']= $fila['id_tip_user'];
+            $_SESSION['user']=$nombre;
 
             
             if ($_SESSION['tipo']==1){
